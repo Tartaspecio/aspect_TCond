@@ -72,18 +72,18 @@ subsection Material model
 
   subsection Steinberger model
     # Select a thermodynamic model by setting this directory and the matching
-    # material file names below. MAGEMin is the default.
-    set Data directory                   = $ASPECT_SOURCE_DIR/data/material-model/steinberger/steinberger_lookup_tables/MAGEMin/
+    # material file names below. 
+    set Data directory                   = $ASPECT_SOURCE_DIR/data/material-model/steinberger/steinberger_lookup_tables/PerpleX/
 
     # By default, lookup conductivity uses lattice conductivity from column 11.
     # Set this to true to use total conductivity from column 13 and output its
     # lattice and radiative components separately as named additional outputs.
-    set Include radiative thermal conductivity = false
+    set Include radiative thermal conductivity = true
 
     # Files are ordered as pyrolite (background), basalt (LLSVP), and harzburgite (ULVZ).
-    set Material file names              = MAGEMin_Pyrolite_sb24_200T_135P_Bgm097Mg_k.dat, \
-                                           MAGEMin_Basalt_sb24_200T_135P_Bgm097Mg_k.dat, \
-                                           MAGEMin_Harzburgite_sb24_200T_135P_Bgm097Mg_k.dat
+    set Material file names              = PerpleX_Pyrolite_sb24_68T_37P_Bgm097Mg_k.dat, \
+                                           PerpleX_Basalt_sb24_68T_37P_Bgm097Mg_k.dat, \
+                                           PerpleX_Harzburgite_sb24_68T_37P_Bgm097Mg_k.dat
 
     # To use PerpleX instead, change Data directory to:
     # $ASPECT_SOURCE_DIR/data/material-model/steinberger/steinberger_lookup_tables/PerpleX/
@@ -91,6 +91,13 @@ subsection Material model
     # PerpleX_Pyrolite_sb24_68T_37P_Bgm097Mg_k.dat, \
     # PerpleX_Basalt_sb24_68T_37P_Bgm097Mg_k.dat, \
     # PerpleX_Harzburgite_sb24_68T_37P_Bgm097Mg_k.dat
+
+    # To use MAGEMin instead, change Data directory to:
+    # $ASPECT_SOURCE_DIR/data/material-model/steinberger/steinberger_lookup_tables/MAGEMin/
+    # and replace the file list above with:
+    # MAGEMin_Pyrolite_sb24_200T_135P_Bgm097Mg_k.dat, \
+    # MAGEMin_Basalt_sb24_200T_135P_Bgm097Mg_k.dat, \
+    # MAGEMin_Harzburgite_sb24_200T_135P_Bgm097Mg_k.dat
     
     set Lateral viscosity file name      = ../../temp-viscosity-prefactor.txt
     set Radial viscosity file name       = ../../radial-visc-simple.txt
