@@ -139,13 +139,13 @@ TEST_CASE("Material lookup reads MAGEMin lattice conductivity")
   const std::string filename = aspect::Utilities::expand_ASPECT_SOURCE_DIR(
                                  "$ASPECT_SOURCE_DIR/data/material-model/steinberger/"
                                  "steinberger_lookup_tables/MAGEMin/"
-                                 "MAGEMin_Pyrolite_sb24_200T_135P_Bgm097Mg_k.dat");
+                                 "MAGEMin_Pyrolite_sb24_200T_135P_Bgm090Mg_k.dat");
   const PerplexReader table(filename, true, MPI_COMM_WORLD);
 
   CHECK(table.has_thermal_conductivity());
   CHECK(table.density(293.250503, 1e5) == Approx(3320.798821));
   CHECK(table.density(273.15, 10075.619403e5) == Approx(3391.18904));
-  CHECK(table.thermal_conductivity(273.15, 1e5) == Approx(4.262124953));
+  CHECK(table.thermal_conductivity(273.15, 1e5) == Approx(4.278443667));
 }
 
 TEST_CASE("Geometric conductivity volume-fraction mixing")

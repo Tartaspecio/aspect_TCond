@@ -9,11 +9,14 @@ set Use years instead of seconds           = true
 set Maximum first time step                = 1.e4
 set Resume computation                     = false
 
-# Pyrolite is the background; the fields track basalt (LLVSP) and harzburgite (ULVZ).
+# Compositional Fields:
+# Pyrolite represents the ambient mantle (background); 
+# LLSVP (Large-Low-Shear-Velocity-Province) is assumed to be the "Slab Graveyard", made of 10% basalts and 90% harzburgite; 
+# ULVZ (Ultra-Low Velocity Zone) is assumed to be the made of primordial magma ocean residual (Fe3+,Al-rich).
 subsection Compositional fields
-  set Number of fields = 2
-  set Names of fields  = basalt_fraction, harzburgite_fraction
-  set Types of fields  = chemical composition, chemical composition
+  set Number of fields = 3
+  set Names of fields  = basalt_fraction, harzburgite_fraction, ULVZ_fraction
+  set Types of fields  = chemical composition, chemical composition, chemical composition
 end
 
 # Prescribe the initial composition.
@@ -33,34 +36,49 @@ subsection Initial composition model
     include $ASPECT_SOURCE_DIR/cookbooks/multicomponent_steinberger/steinberger_thermochemical_plume_cartesian_rectangular_parameters.prm
     set Function expression = ((x >= parent_x_min && x <= parent_x_min+parent_width && \
                                 y >= 0 && y <= parent_height) ? \
-                                 (((subregion_count >= 1 && \
-                                    x >= subregion_1_x_min && x <= subregion_1_x_max && \
-                                    y >= subregion_1_y_min && y <= subregion_1_y_max) || \
-                                   (subregion_count >= 2 && \
-                                    x >= subregion_2_x_min && x <= subregion_2_x_max && \
-                                    y >= subregion_2_y_min && y <= subregion_2_y_max) || \
-                                   (subregion_count >= 3 && \
-                                    x >= subregion_3_x_min && x <= subregion_3_x_max && \
-                                    y >= subregion_3_y_min && y <= subregion_3_y_max) || \
-                                   (subregion_count >= 4 && \
-                                    x >= subregion_4_x_min && x <= subregion_4_x_max && \
-                                    y >= subregion_4_y_min && y <= subregion_4_y_max)) ? \
-                                  basalt_fraction_subregion : basalt_fraction_main) : 0); \
+                                 ((subregion_count >= 1 && \
+                                   x >= subregion_1_x_min && x <= subregion_1_x_max && \
+                                   y >= subregion_1_y_min && y <= subregion_1_y_max) ? basalt_fraction_subregion_1 : \
+                                  (subregion_count >= 2 && \
+                                   x >= subregion_2_x_min && x <= subregion_2_x_max && \
+                                   y >= subregion_2_y_min && y <= subregion_2_y_max) ? basalt_fraction_subregion_2 : \
+                                  (subregion_count >= 3 && \
+                                   x >= subregion_3_x_min && x <= subregion_3_x_max && \
+                                   y >= subregion_3_y_min && y <= subregion_3_y_max) ? basalt_fraction_subregion_3 : \
+                                  (subregion_count >= 4 && \
+                                   x >= subregion_4_x_min && x <= subregion_4_x_max && \
+                                   y >= subregion_4_y_min && y <= subregion_4_y_max) ? basalt_fraction_subregion_4 : \
+                                  basalt_fraction_main) : 0); \
                                ((x >= parent_x_min && x <= parent_x_min+parent_width && \
                                  y >= 0 && y <= parent_height) ? \
-                                 (((subregion_count >= 1 && \
-                                    x >= subregion_1_x_min && x <= subregion_1_x_max && \
-                                    y >= subregion_1_y_min && y <= subregion_1_y_max) || \
-                                   (subregion_count >= 2 && \
-                                    x >= subregion_2_x_min && x <= subregion_2_x_max && \
-                                    y >= subregion_2_y_min && y <= subregion_2_y_max) || \
-                                   (subregion_count >= 3 && \
-                                    x >= subregion_3_x_min && x <= subregion_3_x_max && \
-                                    y >= subregion_3_y_min && y <= subregion_3_y_max) || \
-                                   (subregion_count >= 4 && \
-                                    x >= subregion_4_x_min && x <= subregion_4_x_max && \
-                                    y >= subregion_4_y_min && y <= subregion_4_y_max)) ? \
-                                  harzburgite_fraction_subregion : harzburgite_fraction_main) : 0)
+                                 ((subregion_count >= 1 && \
+                                   x >= subregion_1_x_min && x <= subregion_1_x_max && \
+                                   y >= subregion_1_y_min && y <= subregion_1_y_max) ? harzburgite_fraction_subregion_1 : \
+                                  (subregion_count >= 2 && \
+                                   x >= subregion_2_x_min && x <= subregion_2_x_max && \
+                                   y >= subregion_2_y_min && y <= subregion_2_y_max) ? harzburgite_fraction_subregion_2 : \
+                                  (subregion_count >= 3 && \
+                                   x >= subregion_3_x_min && x <= subregion_3_x_max && \
+                                   y >= subregion_3_y_min && y <= subregion_3_y_max) ? harzburgite_fraction_subregion_3 : \
+                                  (subregion_count >= 4 && \
+                                   x >= subregion_4_x_min && x <= subregion_4_x_max && \
+                                   y >= subregion_4_y_min && y <= subregion_4_y_max) ? harzburgite_fraction_subregion_4 : \
+                                  harzburgite_fraction_main) : 0); \
+                               ((x >= parent_x_min && x <= parent_x_min+parent_width && \
+                                 y >= 0 && y <= parent_height) ? \
+                                 ((subregion_count >= 1 && \
+                                   x >= subregion_1_x_min && x <= subregion_1_x_max && \
+                                   y >= subregion_1_y_min && y <= subregion_1_y_max) ? ULVZ_fraction_subregion_1 : \
+                                  (subregion_count >= 2 && \
+                                   x >= subregion_2_x_min && x <= subregion_2_x_max && \
+                                   y >= subregion_2_y_min && y <= subregion_2_y_max) ? ULVZ_fraction_subregion_2 : \
+                                  (subregion_count >= 3 && \
+                                   x >= subregion_3_x_min && x <= subregion_3_x_max && \
+                                   y >= subregion_3_y_min && y <= subregion_3_y_max) ? ULVZ_fraction_subregion_3 : \
+                                  (subregion_count >= 4 && \
+                                   x >= subregion_4_x_min && x <= subregion_4_x_max && \
+                                   y >= subregion_4_y_min && y <= subregion_4_y_max) ? ULVZ_fraction_subregion_4 : \
+                                  ULVZ_fraction_main) : 0)
   end
 end
 
@@ -73,31 +91,21 @@ subsection Material model
   subsection Steinberger model
     # Select a thermodynamic model by setting this directory and the matching
     # material file names below. 
-    set Data directory                   = $ASPECT_SOURCE_DIR/data/material-model/steinberger/steinberger_lookup_tables/PerpleX/
+    set Data directory                   = $ASPECT_SOURCE_DIR/data/material-model/steinberger/steinberger_lookup_tables/MAGEMin/
 
     # By default, lookup conductivity uses lattice conductivity from column 11.
     # Set this to true to use total conductivity from column 13 and output its
     # lattice and radiative components separately as named additional outputs.
     set Include radiative thermal conductivity = true
 
-    # Files are ordered as pyrolite (background), basalt (LLSVP), and harzburgite (ULVZ).
-    set Material file names              = PerpleX_Pyrolite_sb24_68T_37P_Bgm097Mg_k.dat, \
-                                           PerpleX_Basalt_sb24_68T_37P_Bgm097Mg_k.dat, \
-                                           PerpleX_Harzburgite_sb24_68T_37P_Bgm097Mg_k.dat
+    # Files are ordered as pyrolite (background), basalt, harzburgite, and ULVZ.
+    set Material file names              = MAGEMin_Pyrolite_sb24_200T_135P_Bgm090Mg_k.dat, \
+                                           MAGEMin_Basalt_sb24_200T_135P_BgmFeAl_k.dat, \
+                                           MAGEMin_Harzburgite_sb24_200T_135P_Bgm097Mg_k.dat, \
+                                           MAGEMin_ULVZ_sb24_200T_135P_BgmFeAl_k.dat
 
-    # To use PerpleX instead, change Data directory to:
-    # $ASPECT_SOURCE_DIR/data/material-model/steinberger/steinberger_lookup_tables/PerpleX/
-    # and replace the file list above with:
-    # PerpleX_Pyrolite_sb24_68T_37P_Bgm097Mg_k.dat, \
-    # PerpleX_Basalt_sb24_68T_37P_Bgm097Mg_k.dat, \
-    # PerpleX_Harzburgite_sb24_68T_37P_Bgm097Mg_k.dat
-
-    # To use MAGEMin instead, change Data directory to:
-    # $ASPECT_SOURCE_DIR/data/material-model/steinberger/steinberger_lookup_tables/MAGEMin/
-    # and replace the file list above with:
-    # MAGEMin_Pyrolite_sb24_200T_135P_Bgm097Mg_k.dat, \
-    # MAGEMin_Basalt_sb24_200T_135P_Bgm097Mg_k.dat, \
-    # MAGEMin_Harzburgite_sb24_200T_135P_Bgm097Mg_k.dat
+    # The PerpleX tables provided here do not include an ULVZ table, so they
+    # cannot be used with this four-material configuration.
     
     set Lateral viscosity file name      = ../../temp-viscosity-prefactor.txt
     set Radial viscosity file name       = ../../radial-visc-simple.txt
@@ -144,35 +152,50 @@ subsection Initial temperature model
 
       # Keep these composition expressions consistent with the initial composition model.
       set Function expression = ((x >= parent_x_min && x <= parent_x_min+parent_width && \
-                                  y >= 0 && y <= parent_height) ? \
-                                   (((subregion_count >= 1 && \
-                                      x >= subregion_1_x_min && x <= subregion_1_x_max && \
-                                      y >= subregion_1_y_min && y <= subregion_1_y_max) || \
-                                     (subregion_count >= 2 && \
-                                      x >= subregion_2_x_min && x <= subregion_2_x_max && \
-                                      y >= subregion_2_y_min && y <= subregion_2_y_max) || \
-                                     (subregion_count >= 3 && \
-                                      x >= subregion_3_x_min && x <= subregion_3_x_max && \
-                                      y >= subregion_3_y_min && y <= subregion_3_y_max) || \
-                                     (subregion_count >= 4 && \
-                                      x >= subregion_4_x_min && x <= subregion_4_x_max && \
-                                      y >= subregion_4_y_min && y <= subregion_4_y_max)) ? \
-                                    basalt_fraction_subregion : basalt_fraction_main) : 0); \
+                                 y >= 0 && y <= parent_height) ? \
+                                  ((subregion_count >= 1 && \
+                                    x >= subregion_1_x_min && x <= subregion_1_x_max && \
+                                    y >= subregion_1_y_min && y <= subregion_1_y_max) ? basalt_fraction_subregion_1 : \
+                                   (subregion_count >= 2 && \
+                                    x >= subregion_2_x_min && x <= subregion_2_x_max && \
+                                    y >= subregion_2_y_min && y <= subregion_2_y_max) ? basalt_fraction_subregion_2 : \
+                                   (subregion_count >= 3 && \
+                                    x >= subregion_3_x_min && x <= subregion_3_x_max && \
+                                    y >= subregion_3_y_min && y <= subregion_3_y_max) ? basalt_fraction_subregion_3 : \
+                                   (subregion_count >= 4 && \
+                                    x >= subregion_4_x_min && x <= subregion_4_x_max && \
+                                    y >= subregion_4_y_min && y <= subregion_4_y_max) ? basalt_fraction_subregion_4 : \
+                                   basalt_fraction_main) : 0); \
                                  ((x >= parent_x_min && x <= parent_x_min+parent_width && \
                                    y >= 0 && y <= parent_height) ? \
-                                   (((subregion_count >= 1 && \
-                                      x >= subregion_1_x_min && x <= subregion_1_x_max && \
-                                      y >= subregion_1_y_min && y <= subregion_1_y_max) || \
-                                     (subregion_count >= 2 && \
-                                      x >= subregion_2_x_min && x <= subregion_2_x_max && \
-                                      y >= subregion_2_y_min && y <= subregion_2_y_max) || \
-                                     (subregion_count >= 3 && \
-                                      x >= subregion_3_x_min && x <= subregion_3_x_max && \
-                                      y >= subregion_3_y_min && y <= subregion_3_y_max) || \
-                                     (subregion_count >= 4 && \
-                                      x >= subregion_4_x_min && x <= subregion_4_x_max && \
-                                      y >= subregion_4_y_min && y <= subregion_4_y_max)) ? \
-                                    harzburgite_fraction_subregion : harzburgite_fraction_main) : 0)
+                                  ((subregion_count >= 1 && \
+                                    x >= subregion_1_x_min && x <= subregion_1_x_max && \
+                                    y >= subregion_1_y_min && y <= subregion_1_y_max) ? harzburgite_fraction_subregion_1 : \
+                                   (subregion_count >= 2 && \
+                                    x >= subregion_2_x_min && x <= subregion_2_x_max && \
+                                    y >= subregion_2_y_min && y <= subregion_2_y_max) ? harzburgite_fraction_subregion_2 : \
+                                   (subregion_count >= 3 && \
+                                    x >= subregion_3_x_min && x <= subregion_3_x_max && \
+                                    y >= subregion_3_y_min && y <= subregion_3_y_max) ? harzburgite_fraction_subregion_3 : \
+                                   (subregion_count >= 4 && \
+                                    x >= subregion_4_x_min && x <= subregion_4_x_max && \
+                                    y >= subregion_4_y_min && y <= subregion_4_y_max) ? harzburgite_fraction_subregion_4 : \
+                                   harzburgite_fraction_main) : 0); \
+                                 ((x >= parent_x_min && x <= parent_x_min+parent_width && \
+                                   y >= 0 && y <= parent_height) ? \
+                                  ((subregion_count >= 1 && \
+                                    x >= subregion_1_x_min && x <= subregion_1_x_max && \
+                                    y >= subregion_1_y_min && y <= subregion_1_y_max) ? ULVZ_fraction_subregion_1 : \
+                                   (subregion_count >= 2 && \
+                                    x >= subregion_2_x_min && x <= subregion_2_x_max && \
+                                    y >= subregion_2_y_min && y <= subregion_2_y_max) ? ULVZ_fraction_subregion_2 : \
+                                   (subregion_count >= 3 && \
+                                    x >= subregion_3_x_min && x <= subregion_3_x_max && \
+                                    y >= subregion_3_y_min && y <= subregion_3_y_max) ? ULVZ_fraction_subregion_3 : \
+                                   (subregion_count >= 4 && \
+                                    x >= subregion_4_x_min && x <= subregion_4_x_max && \
+                                    y >= subregion_4_y_min && y <= subregion_4_y_max) ? ULVZ_fraction_subregion_4 : \
+                                   ULVZ_fraction_main) : 0)
     end
   end
 

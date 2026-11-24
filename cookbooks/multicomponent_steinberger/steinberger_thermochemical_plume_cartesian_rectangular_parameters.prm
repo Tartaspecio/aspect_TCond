@@ -3,7 +3,11 @@
 # always touches the bottom boundary (y=0), extending upward to parent_height.
 # Set subregion_count from 0 to 4. Only the first subregion_count rectangles
 # are active. Each subregion is specified by its x and y bounds; set y_min=0
-# when it should touch the bottom boundary.
+# when it should touch the bottom boundary. Each subregion has its own
+# composition fractions; unused subregions default to the pyrolite background.
+# If subregions overlap, the lowest-numbered matching subregion takes priority.
+# In each region, basalt + harzburgite + ULVZ should be <= 1. Pyrolite is the
+# remaining fraction.
 set Function constants = parent_x_min=0, parent_width=10000e3, parent_height=500e3, \
                          subregion_count=1, \
                          subregion_1_x_min=0, subregion_1_x_max=10000e3, \
@@ -15,5 +19,8 @@ set Function constants = parent_x_min=0, parent_width=10000e3, parent_height=500
                          subregion_4_x_min=0, subregion_4_x_max=0, \
                          subregion_4_y_min=0, subregion_4_y_max=0, \
                          temperature_excess=450, \
-                         basalt_fraction_main=0.30, basalt_fraction_subregion=0.0, \
-                         harzburgite_fraction_main=0.0, harzburgite_fraction_subregion=1.0
+                         basalt_fraction_main=0.10, harzburgite_fraction_main=0.90, ULVZ_fraction_main=0.0, \
+                         basalt_fraction_subregion_1=0.0, harzburgite_fraction_subregion_1=0.0, ULVZ_fraction_subregion_1=1.0, \
+                         basalt_fraction_subregion_2=0.0, harzburgite_fraction_subregion_2=0.0, ULVZ_fraction_subregion_2=0.0, \
+                         basalt_fraction_subregion_3=0.0, harzburgite_fraction_subregion_3=0.0, ULVZ_fraction_subregion_3=0.0, \
+                         basalt_fraction_subregion_4=0.0, harzburgite_fraction_subregion_4=0.0, ULVZ_fraction_subregion_4=0.0
