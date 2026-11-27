@@ -215,8 +215,8 @@ subsection Boundary temperature model
   set Fixed temperature boundary indicators   = bottom, top
 
   subsection Box
-    set Bottom temperature = 3550
-    set Top temperature = 288
+    set Bottom temperature = 4000
+    set Top temperature = 300
   end
 end
 
