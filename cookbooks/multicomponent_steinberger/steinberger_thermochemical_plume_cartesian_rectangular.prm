@@ -96,10 +96,10 @@ subsection Material model
     # By default, lookup conductivity uses lattice conductivity from column 11.
     # Set this to true to use total conductivity from column 13 and output its
     # lattice and radiative components separately as named additional outputs.
-    set Include radiative thermal conductivity = true
+    set Include radiative thermal conductivity = false
 
     # Files are ordered as pyrolite (background), basalt, harzburgite, and ULVZ.
-    set Material file names              = MAGEMin_Pyrolite_sb24_200T_135P_Bgm090Mg_k.dat, \
+    set Material file names              = MAGEMin_Pyrolite_sb24_200T_135P_Bgm100Mg_k.dat, \
                                            MAGEMin_Basalt_sb24_200T_135P_BgmFeAl_k.dat, \
                                            MAGEMin_Harzburgite_sb24_200T_135P_Bgm097Mg_k.dat, \
                                            MAGEMin_ULVZ_sb24_200T_135P_BgmFeAl_k.dat
@@ -141,6 +141,7 @@ end
 subsection Initial temperature model
   set List of model operators = add
   set List of model names = adiabatic, function
+  set Limit temperature to bottom boundary temperature = true
 
   subsection Adiabatic
     set Age top boundary layer = 5e7
@@ -227,7 +228,7 @@ subsection Postprocess
   subsection Visualization
     set Interpolate output            = false
     set Output format                 = vtu
-    set List of output variables      = depth, material properties, named additional outputs
+    set List of output variables      = depth, material properties, named additional outputs, vertical heat flux
     set Time between graphical output = 5e6
 
     subsection Material properties
@@ -265,7 +266,7 @@ end
 
 subsection Mesh refinement
   set Initial adaptive refinement        = 1
-  set Initial global refinement          = 7
+  set Initial global refinement          = 9
   set Refinement fraction                = 0.3
   set Coarsening fraction                = 0.0
   set Strategy                           = temperature
