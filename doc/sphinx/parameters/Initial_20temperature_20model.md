@@ -74,6 +74,15 @@ Make sure the top and bottom temperatures of the lithosphere agree with temperat
 **Documentation:** A comma-separated list of operators that will be used to append the listed temperature models onto the previous models. If only one operator is given, the same operator is applied to all models.
 ::::
 
+::::{dropdown} __Parameter:__ {ref}`Limit temperature to bottom boundary temperature<parameters:Initial_20temperature_20model/Limit_20temperature_20to_20bottom_20boundary_20temperature>`
+:name: parameters:Initial_20temperature_20model/Limit_20temperature_20to_20bottom_20boundary_20temperature
+**Default value:** false
+
+**Pattern:** [Bool]
+
+**Documentation:** If true, limit the combined initial temperature field to the maximum temperature prescribed on the fixed-temperature bottom boundary. The bottom boundary must have a fixed temperature.
+::::
+
 ::::{dropdown} __Parameter:__ {ref}`Model name<parameters:Initial_20temperature_20model/Model_20name>`
 :name: parameters:Initial_20temperature_20model/Model_20name
 **Default value:** unspecified

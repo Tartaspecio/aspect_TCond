@@ -208,6 +208,12 @@ namespace aspect
          * in model_names.
          */
         std::vector<aspect::Utilities::Operator> model_operators;
+
+        /**
+         * Whether to cap the combined initial temperature at the maximum
+         * temperature prescribed on the fixed-temperature bottom boundary.
+         */
+        bool limit_temperature_to_bottom_boundary_temperature = false;
     };
 
 

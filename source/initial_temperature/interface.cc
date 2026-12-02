@@ -16,6 +16,8 @@
 #include <aspect/global.h>
 #include <aspect/initial_temperature/interface.h>
 
+#include <algorithm>
+#include <set>
 #include <tuple>
 #include <list>
 
@@ -74,6 +76,9 @@ namespace aspect
                      ExcMessage ("The parameter 'Model name' is deprecated. Please add your "
                                  "initial temperature model to the parameter 'List of model names' instead."));
 
+        limit_temperature_to_bottom_boundary_temperature =
+          prm.get_bool ("Limit temperature to bottom boundary temperature");
+
         // create operator list
         const std::vector<std::string> model_operator_names =
           Utilities::possibly_extend_from_1_to_N (Utilities::split_string_list(prm.get("List of model operators")),
@@ -115,6 +120,22 @@ namespace aspect
                                            initial_temperature_object->initial_temperature(position));
           ++i;
         }
+
+      if (limit_temperature_to_bottom_boundary_temperature)
+        {
+          const types::boundary_id bottom_boundary_id =
+            this->get_geometry_model().translate_symbolic_boundary_name_to_id ("bottom");
+          const std::set<types::boundary_id> bottom_boundary_ids = {bottom_boundary_id};
+
+          AssertThrow (this->get_fixed_temperature_boundary_indicators().count(bottom_boundary_id) > 0,
+                       ExcMessage ("The initial temperature limit is enabled, but the bottom boundary "
+                                   "is not a fixed-temperature boundary."));
+
+          const double bottom_boundary_temperature =
+            this->get_boundary_temperature_manager().maximal_temperature(bottom_boundary_ids);
+          temperature = std::min (temperature, bottom_boundary_temperature);
+        }
+
       return temperature;
     }
 
@@ -163,6 +184,13 @@ namespace aspect
                           "will be used to append the listed temperature models onto "
                           "the previous models. If only one operator is given, "
                           "the same operator is applied to all models.");
+
+        prm.declare_entry("Limit temperature to bottom boundary temperature",
+                          "false",
+                          Patterns::Bool(),
+                          "If true, limit the combined initial temperature field to the maximum "
+                          "temperature prescribed on the fixed-temperature bottom boundary. The "
+                          "bottom boundary must have a fixed temperature.");
 
         prm.declare_entry ("Model name", "unspecified",
                            Patterns::Selection (pattern_of_names+"|unspecified"),
