@@ -23,7 +23,7 @@ end
 # Prescribe the initial composition.
 # The setup is similar to Supplementary Figure 2b (Dannberg and Sobolev, 2015)
 # Spherical anomaly dimensions and composition constants are defined in
-# steinberger_thermochemical_plume_cartesian_spherical_parameters.prm.
+# steinberger_thermochemical_plume_spherical_parameters.prm.
 subsection Initial composition model
   set List of model names = function
 
@@ -32,7 +32,7 @@ subsection Initial composition model
     set Variable names      = r, phi
     # The parent anomaly spans the full opening angle and extends outward
     # from the CMB. Subregion bounds are independently editable.
-    include $ASPECT_SOURCE_DIR/cookbooks/multicomponent_steinberger/steinberger_thermochemical_plume_cartesian_spherical_parameters.prm
+    include $ASPECT_SOURCE_DIR/cookbooks/multicomponent_steinberger/steinberger_thermochemical_plume_spherical_parameters.prm
     set Function expression = ((r >= inner_radius && r <= inner_radius+parent_depth && \
                                 phi >= phi_min && phi <= phi_max) ? \
                                  ((subregion_count >= 1 && \
@@ -146,7 +146,7 @@ subsection Initial temperature model
     set Age bottom boundary layer = 7e8
 
     subsection Function
-      include $ASPECT_SOURCE_DIR/cookbooks/multicomponent_steinberger/steinberger_thermochemical_plume_cartesian_spherical_parameters.prm
+      include $ASPECT_SOURCE_DIR/cookbooks/multicomponent_steinberger/steinberger_thermochemical_plume_spherical_parameters.prm
       set Variable names      = depth
 
       # This one-dimensional reference profile follows the full-angle initial
@@ -203,7 +203,7 @@ subsection Initial temperature model
     set Coordinate system   = spherical
     set Variable names      = r, phi
     # Apply the same spherical footprint as the initial composition anomaly.
-    include $ASPECT_SOURCE_DIR/cookbooks/multicomponent_steinberger/steinberger_thermochemical_plume_cartesian_spherical_parameters.prm
+    include $ASPECT_SOURCE_DIR/cookbooks/multicomponent_steinberger/steinberger_thermochemical_plume_spherical_parameters.prm
     set Function expression = ((r >= inner_radius && r <= inner_radius+parent_depth && \
                                 phi >= phi_min && phi <= phi_max) ? \
                                temperature_excess : 0)
